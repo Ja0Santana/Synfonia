@@ -37,7 +37,7 @@ public class UserArtistController {
     @Operation(summary = "Listar artistas seguidos pelo usuário logado")
     @GetMapping
     public ResponseEntity<Page<UserArtistResponse>> listarArtistas(
-            @PageableDefault(size = 50, sort = "dataAdicao,desc") Pageable pageable) {
+            @PageableDefault(size = 50, sort = "dataAdicao", direction = org.springframework.data.domain.Sort.Direction.DESC) Pageable pageable) {
         Long userId = userArtistService.getLoggedUserId();
         Page<UserArtistResponse> artistas = userArtistService.listarArtistas(userId, pageable);
         return ResponseEntity.ok(artistas);
