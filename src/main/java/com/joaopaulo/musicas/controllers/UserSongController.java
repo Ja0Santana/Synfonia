@@ -46,7 +46,7 @@ public class UserSongController {
     @GetMapping
     public ResponseEntity<Page<UserSongResponse>> listarMusicas(
             @RequestParam(value = "q", required = false) String searchTerm,
-            @PageableDefault(size = 50, sort = "dataAdicao,desc") Pageable pageable) {
+            @PageableDefault(size = 50, sort = "dataAdicao", direction = org.springframework.data.domain.Sort.Direction.DESC) Pageable pageable) {
         
         Long userId = userSongService.getLoggedUserId();
         Page<UserSongResponse> musicas = userSongService.listarMusicas(userId, searchTerm, pageable);
